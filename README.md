@@ -1,14 +1,26 @@
-# 📊 Data Engineering Pipeline — Modern Data Platform
+# 📊 Modern Data Platform Pipeline
 
-Projeto de engenharia de dados que implementa um **pipeline completo de dados** inspirado em arquiteturas modernas de Data Platforms.
+Projeto de Engenharia de Dados que implementa um pipeline completo **end-to-end**, desde a ingestão até a visualização de dados em um dashboard interativo.
 
-O sistema realiza ingestão, limpeza, validação, transformação e disponibilização de dados através de API e camada analítica para dashboards.
+O objetivo é demonstrar a construção de uma **plataforma de dados moderna**, organizada em camadas e com exposição de dados via API e visualização analítica.
 
 ---
 
-# 🚀 Arquitetura do Projeto
+# 🚀 Visão Geral
 
-O pipeline segue uma arquitetura em camadas inspirada na **:contentReference[oaicite:0]{index=0}**:
+O projeto simula um ambiente real de engenharia de dados, onde dados de múltiplas fontes são:
+
+1. ingeridos
+2. limpos
+3. validados
+4. transformados
+5. disponibilizados para análise
+
+---
+
+# 🏗 Arquitetura
+
+O pipeline segue uma arquitetura inspirada em plataformas modernas de dados.
 Data Sources
 ↓
 Ingestion Layer
@@ -23,40 +35,45 @@ Data Transformation
 ↓
 Analytics Layer
 ↓
-API / BI Tools
+API
+↓
+Interactive Dashboard
 
 
 ---
 
 # 🧰 Tecnologias Utilizadas
 
-Este projeto utiliza ferramentas comuns no ecossistema moderno de engenharia de dados:
+O projeto foi desenvolvido utilizando:
 
 - Python
-- :contentReference[oaicite:1]{index=1}
-- :contentReference[oaicite:2]{index=2}
-- :contentReference[oaicite:3]{index=3}
-- :contentReference[oaicite:4]{index=4}
-- :contentReference[oaicite:5]{index=5}
+- Pandas
+- DuckDB
+- FastAPI
+- Streamlit
+- Plotly
+- Docker
+- Pytest
+
+Essas ferramentas são comuns em ambientes modernos de engenharia de dados.
 
 ---
 
 # 📂 Estrutura do Projeto
-projetodados/
+modern-data-platform-pipeline
 │
-├── ingestion/ # Extração de dados (API, CSV, DB)
-├── processing/ # Limpeza, validação e transformação
-├── pipeline/ # Orquestração do pipeline
-├── api/ # API para acesso aos dados
-├── storage/
-│ ├── raw/ # Dados brutos
-│ ├── trusted/ # Dados limpos e confiáveis
-│ └── analytics/ # Dados agregados para análise
+├── api # API para acesso aos dados
+├── ingestion # Scripts de ingestão de dados
+├── pipeline # Orquestração do pipeline
+├── processing # Limpeza, validação e transformação
+├── dashboard # Dashboard interativo
+├── storage
+│ ├── raw # Dados brutos
+│ ├── trusted # Dados limpos
+│ └── analytics # Dados prontos para análise
 │
-├── tests/ # Testes unitários, integração e qualidade
-├── power_bi/ # Dashboard analítico
-├── docker/ # Configuração de containers
-│
+├── tests # Testes unitários e integração
+├── requirements.txt
 └── README.md
 
 
@@ -67,7 +84,8 @@ projetodados/
 O pipeline executa as seguintes etapas:
 
 ### 1️⃣ Ingestion
-Extração de dados a partir de diferentes fontes:
+
+Coleta dados de diferentes fontes:
 
 - CSV
 - APIs
@@ -86,52 +104,103 @@ Processamento inicial para garantir qualidade dos dados:
 - tratamento de valores nulos
 - conversão de datas
 
-Os dados são então armazenados na camada **Trusted**.
+Os dados são armazenados na camada **Trusted**.
 
 ---
 
 ### 3️⃣ Data Validation
 
-Validação da integridade e consistência dos dados antes das transformações.
+Validação da integridade dos dados antes das transformações.
 
 ---
 
 ### 4️⃣ Data Transformation
 
-Criação de datasets analíticos e métricas importantes para análise.
-
-Exemplos de métricas:
+Criação de métricas analíticas, como:
 
 - total de vendas por produto
 - ticket médio
 - tempo médio de entrega
 - avaliação média de clientes
 
----
-
-### 5️⃣ Analytics Layer
-
-Datasets finais utilizados para dashboards:
-
-- `orders_analytics.csv`
-- `customer_metrics.csv`
-- `product_metrics.csv`
-- `category_metrics.csv`
+Os resultados são armazenados na camada **Analytics**.
 
 ---
 
 # 🌐 API de Dados
 
-O projeto expõe os dados através de uma API construída com **:contentReference[oaicite:6]{index=6}**.
+O projeto disponibiliza os dados através de uma API desenvolvida com **FastAPI**.
 
-Endpoints disponíveis:
+Exemplos de endpoints:
 /customers
 /orders
-/order_items
 /products
 /sellers
 /payments
 /reviews
-/geolocation
-/category_translation
+
+
+---
+
+# 📊 Dashboard
+
+Os dados transformados podem ser explorados em um dashboard interativo criado com **Streamlit** e **Plotly**.
+
+O dashboard permite visualizar:
+
+- vendas por categoria
+- produtos mais vendidos
+- métricas de clientes
+- distribuição de avaliações
+- indicadores de performance
+
+---
+
+### 2️⃣ Instalar dependências
+pip install -r requirements.txt
+
+---
+### 3️⃣ Executar pipeline
+python pipeline/run_pipeline.py
+
+---
+### 4️⃣ Iniciar API
+uvicorn api.main:app --reload
+
+---
+### 5️⃣ Iniciar dashboard
+streamlit run dashboard/app.py
+
+---
+# 🧪 Testes
+
+O projeto inclui testes para garantir qualidade e confiabilidade do pipeline.
+
+Estrutura:
+tests
+├── unit
+├── integration
+└── data_quality
+
+
+---
+
+# 🎯 Objetivo do Projeto
+
+Este projeto foi desenvolvido para demonstrar conceitos importantes de **engenharia de dados**, incluindo:
+
+- construção de pipelines de dados
+- arquitetura em camadas
+- transformação de dados
+- disponibilização via API
+- visualização analítica
+- testes e qualidade de dados
+
+---
+
+# 👩‍💻 Autora Samara Paloma
+
+Projeto desenvolvido como estudo prático de Engenharia de Dados.
+
+
 
