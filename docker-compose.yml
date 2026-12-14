@@ -1,0 +1,30 @@
+# docker compose up --build
+#   pipeline  → processa os dados e termina
+#   api       → http://localhost:8000/docs
+#   dashboard → http://localhost:8501
+services:
+  pipeline:
+    build: .
+    command: python -m pipeline.run_pipeline
+    volumes:
+      - ./storage:/app/storage
+
+  api:
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["8501:8501"]
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully

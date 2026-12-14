@@ -1,0 +1,15 @@
+# Camadas geradas pelo pipeline (recriadas com: python -m pipeline.run_pipeline)
+storage/
+
+# Ambiente e cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Vídeos de demonstração (ficam no portfólio, não no repositório)
+*.mp4
+
+# Docker / Metabase local
+docker/metabase-data/
