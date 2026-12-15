@@ -34,7 +34,8 @@ st.markdown("""
   padding: 14px 16px; box-shadow: 0 1px 3px rgba(31,36,51,.05);
 }
 [data-testid="stMetricLabel"] p {color: #6B7186; font-weight: 600;}
-[data-testid="stMetricValue"] {color: #1F2433;}
+[data-testid="stMetricValue"] {color: #1F2433; font-size: 1.55rem;}
+[data-testid="stMetricValue"] > div {overflow: visible; text-overflow: clip;}
 .hero h1 {margin: 0; font-size: 2rem;}
 .hero p {color: #6B7186; margin: .2rem 0 0;}
 .pill {display: inline-block; background: #EEEBFF; color: #4B3BC7; border-radius: 999px;
@@ -182,8 +183,10 @@ with tab_overview:
             labels={"on_time_rate": "No prazo", "revenue": "Receita", "orders": "Pedidos"},
             title="Receita por estado (cor = entregas no prazo)",
         )
-        fig.update_geos(scope="south america", fitbounds="locations", showcountries=True, countrycolor="#CED4DA",
-                        showland=True, landcolor="#F1F3F9", showocean=True, oceancolor="#FFFFFF", showframe=False)
+        fig.update_geos(scope="south america", projection_type="mercator", lataxis_range=[-34, 6],
+                        lonaxis_range=[-75, -33], showcountries=True, countrycolor="#CED4DA", showland=True,
+                        landcolor="#F1F3F9", showocean=True, oceancolor="#FFFFFF", showframe=False)
+        fig.update_layout(geo=dict(domain=dict(x=[0, 0.86])), coloraxis_colorbar=dict(len=0.8, thickness=12))
         chart(fig, 430)
     with right:
         pay = q.payment_mix(orders)
